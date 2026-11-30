@@ -1,9 +1,10 @@
 'use client';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {Heart} from 'lucide-react';
+import type {Season} from '../lib/scene';
 import {assetConfig} from '../lib/assets';
 
-export default function GardenVisitors({stage,calm,dark,busy,encounter,react}:{stage:number;calm:boolean;dark:boolean;busy:boolean;encounter:(kind:string)=>void;react:(text:string,sound:'purr'|'bird'|'chime')=>void}){
+export default function GardenVisitors({season,stage,calm,dark,busy,encounter,react}:{season:Season;stage:number;calm:boolean;dark:boolean;busy:boolean;encounter:(kind:string)=>void;react:(text:string,sound:'purr'|'bird'|'chime')=>void}){
  const [cat,setCat]=useState('sleep'),[hello,setHello]=useState(false),[visiting,setVisiting]=useState(true),[birdHop,setBirdHop]=useState(false),[butterflyHop,setButterflyHop]=useState(false),[look,setLook]=useState(0);
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null),hopTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>{if(calm){setCat('sleep');return}let tick=0;const interval=setInterval(()=>{if(document.hidden)return;tick++;setCat(['sleep','stretch','wander','sleep'][tick%4]);setVisiting(Math.random()>.25)},22000);return()=>clearInterval(interval)},[calm]);
@@ -20,7 +21,7 @@ export default function GardenVisitors({stage,calm,dark,busy,encounter,react}:{s
    {hello&&<span className="cat-affection" aria-hidden="true"><Heart fill="currentColor"/></span>}
    <span className="visitor-name">Our little visitor</span>
   </button>
-  {!dark&&visiting&&<button className={'garden-butterfly '+(butterflyHop?'butterfly-greeting':'')} aria-label="Say hello to the butterfly" disabled={busy} onClick={()=>greet('butterfly')}><img src={assetConfig.visitors.butterfly} alt="" draggable={false}/></button>}
+  {!dark&&visiting&&(season==='spring'||season==='summer')&&<button className={'garden-butterfly '+(butterflyHop?'butterfly-greeting':'')} aria-label="Say hello to the butterfly" disabled={busy} onClick={()=>greet('butterfly')}><img src={assetConfig.visitors.butterfly} alt="" draggable={false}/></button>}
   {!dark&&visiting&&stage>=3&&<button className={'garden-robin '+(birdHop?'bird-greeting':'')} aria-label="Say hello to the robin" disabled={busy} onClick={()=>greet('bird')}><img src={assetConfig.visitors.bird} alt="" draggable={false}/></button>}
  </div>;
 }

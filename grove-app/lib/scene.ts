@@ -1,4 +1,4 @@
-/** Decorative seasons, not a live weather feed. Time follows the device clock. */
+/** Calendar seasons follow the device's local date; previews never mutate shared data. */
 export const seasonNames=['spring','summer','autumn','winter'] as const;
 export type Season=typeof seasonNames[number];
 export function gardenMoment(date:Date){
@@ -7,3 +7,5 @@ export function gardenMoment(date:Date){
  const season:Season=seasonNames[Math.floor(((date.getMonth()+10)%12)/3)];
  return {phase,season,dark:phase==='dusk'||phase==='night'};
 }
+export function particleBudget(width:number,reduced:boolean){return reduced?0:width<600?22:width<1000?38:60}
+export const seasonalSounds:Record<Season,string>={spring:'Birdsong and a soft breeze',summer:'Crickets and warm evening air',autumn:'Wind through autumn leaves',winter:'Quiet winter air'};
