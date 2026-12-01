@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -16,6 +17,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,9 +42,33 @@ jobs:
           cp -r assets public-site/
           cp -r grove-app/out public-site/grove
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: public-site
+      - name: Wait for the uploaded Pages artifact
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const name = process.env.PAGES_ARTIFACT_NAME;
+            const expected = Number('${{ steps.upload.outputs.artifact_id }}');
+            for (let attempt = 0; attempt < 12; attempt++) {
+              const {data} = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner, repo: context.repo.repo,
+                run_id: context.runId, name
+              });
+              const matching = data.artifacts.filter(a => a.name === name && !a.expired);
+              if (matching.length === 1 && matching[0].id === expected) {
+                core.info('The current upload is available for deployment.');
+                return;
+              }
+              core.info('Waiting for GitHub artifact metadata to settle.');
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            throw new Error('The uploaded Pages artifact is not yet available. Re-run this job to retry safely.');
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
 

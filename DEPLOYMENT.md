@@ -17,6 +17,8 @@ Production: https://rajaka-jay.github.io/Nearly/
 
 Auth Site URL and redirect allow list must use that URL. Use your own account through the existing sign-up/invite flow; no credentials are bundled in examples.
 
+Each workflow attempt uses a unique artifact name and waits for its exact upload ID to appear in the artifact listing before deploying. This handles metadata propagation delays and prevents duplicate-name failures on reruns. Only Actions read permission is added for that check.
+
 ## Configuration
 
 - Root public Supabase URL/publishable key: `config.js`.
