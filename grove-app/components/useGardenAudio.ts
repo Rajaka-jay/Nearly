@@ -2,14 +2,14 @@
 import {useEffect,useRef,useState} from 'react';
 import {type Season} from '../lib/scene';
 /** Locally composed soundscapes. No third-party media requests, autoplay or recordings. */
-export function useGardenAudio(season:Season,dark:boolean){
+export function useGardenAudio(season:Season,dark:boolean,volume=1){
  const [playing,setPlaying]=useState(false),[error,setError]=useState('');
  const context=useRef<AudioContext|null>(null),retired=useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
  const stop=()=>{const c=context.current;context.current=null;if(c)void c.close();setPlaying(false)};
  useEffect(()=>{const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);const timers=retired.current;return()=>{document.removeEventListener('visibilitychange',hide);if(context.current)void context.current.close();timers.forEach(clearTimeout)}},[]);
  useEffect(()=>{
   const audio=context.current;if(!playing||!audio)return;
-  const bus=audio.createGain(),now=audio.currentTime;bus.gain.setValueAtTime(0,now);bus.gain.linearRampToValueAtTime(1,now+3);bus.connect(audio.destination);
+  const bus=audio.createGain(),now=audio.currentTime;bus.gain.setValueAtTime(0,now);bus.gain.linearRampToValueAtTime(volume,now+3);bus.connect(audio.destination);
   const buffer=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate),samples=buffer.getChannelData(0);
   // Smooth noise avoids the hiss of unfiltered white noise.
   let previous=0;for(let i=0;i<samples.length;i++){previous=(previous+.025*(Math.random()*2-1))/1.025;samples[i]=previous*9}
@@ -24,7 +24,7 @@ export function useGardenAudio(season:Season,dark:boolean){
   }
   chirp();const interval=setInterval(chirp,season==='summer'?4200:6500);
   return()=>{clearInterval(interval);if(audio.state==='closed')return;const t=audio.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setValueAtTime(bus.gain.value,t);bus.gain.linearRampToValueAtTime(0,t+3);const timer=setTimeout(()=>{retired.current.delete(timer);try{noise.stop();breeze.stop();tones.forEach(o=>o.stop())}catch{}noise.disconnect();breeze.disconnect();filter.disconnect();gain.disconnect();depth.disconnect();bus.disconnect()},3100);retired.current.add(timer)};
- },[playing,season,dark]);
+ },[playing,season,dark,volume]);
  async function toggle(){if(context.current){stop();return}setError('');try{const audio=new AudioContext();context.current=audio;await audio.resume();if(context.current===audio){audio.onstatechange=()=>{if(audio.state==='suspended'&&context.current===audio)stop()};setPlaying(true)}}catch{stop();setError('Sound could not start. Try again with your device volume enabled.')}}
  function sound(kind:'purr'|'bird'|'chime'|'creak'){
   const audio=context.current;if(!audio||audio.state!=='running')return;
@@ -32,3 +32,4 @@ export function useGardenAudio(season:Season,dark:boolean){
  }
  return {playing,toggle,error,sound};
 }
+
