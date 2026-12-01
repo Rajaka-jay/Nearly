@@ -1,0 +1,6 @@
+:HL["/Nearly/grove/_next/static/chunks/01l6ncvoq_6jo.css","style"]
+:HL["/Nearly/grove/_next/static/chunks/2hw71v2zpeo_h.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"world","h":96,"c":"$Q2"}]]
+0:{"b":"Jl79sP0qlbzEHQDCHW5b4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

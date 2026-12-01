@@ -12,6 +12,8 @@
 
 A live PostgreSQL transaction also tested two synthetic authenticated-role identities plus an unrelated identity against the deployed world RPC, shared settings and reward updates. It rolled back all fixture records. A separate rolled-back live transaction verified rich-chat reactions, sender-only edits and unrelated-account denial. This tests deployed SQL and role authorization; it does not test Supabase Auth login, camera devices or two actual browser sessions.
 
+Production dependency audit (`npm audit --omit=dev`) reported zero known vulnerabilities after upgrading Zod to 4.6.7. An additional React DOM fixture verified Low-mode panel opening, focus placement and environment mutation submission. This still does not test a GPU browser.
+
 ## Visual verification limit
 
 A managed preview was prepared. The development preview showed the server-rendered light view; the subsequent browser reload was blocked by browser security policy. Production compilation succeeded, but the new 3D scene and responsive layout were not visually verified in a running GPU browser during this pass. Do not treat screenshot absence or mocked controllers as proof of production call quality.

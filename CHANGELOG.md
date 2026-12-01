@@ -8,4 +8,5 @@
 - Added private photo/voice chat attachments, recording review, edits, reactions, pins, loaded-media gallery and small animated stickers through a separate authenticated RPC.
 - Fixed remote streamless WebRTC track aggregation and returning Home from a date frame. Added concurrency, authorization, privacy, retry and route regressions.
 - Applied additive world and rich-media migrations, preserving existing accounts and data. Updated architecture, design, schema, deployment and verification documentation.
+- Updated Zod from 4.1.13 to patched 4.6.7 after dependency audit; production dependency audit reports zero known vulnerabilities.
 - Full redesign acceptance remains subject to the real-device, visual and network checks in TESTING.md; this release does not implement every requested future feature.

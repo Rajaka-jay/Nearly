@@ -1,4 +1,4 @@
-:HL["/Nearly/grove/_next/static/chunks/3_dzghjdxbker.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap","style"]
+:HL["/Nearly/grove/_next/static/chunks/01l6ncvoq_6jo.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"eLS8vRAmvHH-DZFPuKjOx","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Jl79sP0qlbzEHQDCHW5b4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
