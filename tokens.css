@@ -1,0 +1,21 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: #f8f6f5; --color-paper-2: #f1ecee; --color-paper-3: #e9e1ef;
+  --color-ink: #383341; --color-ink-2: #514857; --color-muted: #685c6e;
+  --color-rule: #dfd7df;
+  --color-accent: #675084; --color-accent-ink: #fffafb; --color-focus: #675084;
+  --font-display: "Instrument Serif", Georgia, serif; --font-body: "DM Sans", system-ui, sans-serif; --font-outlier: var(--font-body);
+  --radius-card: 24px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
+  --color-sage: #e8eee5; --color-sage-ink: #4b6249; --color-peach: #f3e6dd; --color-scene-ink: #fffafb; --color-scene-shade: #34213b; --color-overlay: #34213b80; --color-disabled: #e5e0e6;
+  --shell-width: 220px; --content-width: 1360px; --radius-control: 12px; --radius-small: 8px; --text-home: 48px; --text-section-home: 28px; --space-scene: 32px; --space-card: 24px;
+  --purple: var(--color-accent); --ink: var(--color-ink); --muted: var(--color-muted); --line: var(--color-rule); --bg: var(--color-paper);
+}
+body.sunrise{--color-paper:#fffaf6;--color-paper-2:#f4e9e2;--color-paper-3:#efded5;--color-accent:#805047;--color-focus:#805047;--purple:var(--color-accent);--bg:var(--color-paper)}

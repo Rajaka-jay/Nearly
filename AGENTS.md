@@ -20,7 +20,8 @@ The application has two frontend implementations sharing Supabase authentication
 | --- | --- |
 | `index.html` | Static app entry point; ordered script/style loading |
 | `app.js` | Original shell, hash navigation, state, forms and activity catalogue |
-| `ui.js`, `style.css`, `design.css` | Nearly shell and visual presentation |
+| `ui.js`, `style.css`, `design.css` | Nearly shell and original visual presentation |
+| `tokens.css`, `base.css`, `hallmark.css`, `design.md` | Shared design tokens, accessibility foundation and final shell/Home/Play redesign layer |
 | `activity-art.js`, `activity-art.css` | Generated photo-style WebP covers and shared activity asset registry |
 | `config.js` | Public Supabase project settings only |
 | `sync-core.js`, `backend.js`, `auth.js` | Shared-state synchronization, session and pairing integration |
@@ -144,3 +145,4 @@ Read the applicable feature notes before editing:
 - [Couple Grove](grove-app/README.md)
 
 The root `README.md` contains historical setup/scope descriptions that may predate newer features. Resolve disagreements against current code, workflows, tests and verified backend state; update stale documentation when it is part of the task.
+
