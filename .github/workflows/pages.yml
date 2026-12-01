@@ -24,10 +24,13 @@ jobs:
           cache: npm
           cache-dependency-path: grove-app/package-lock.json
       - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm ci
         working-directory: grove-app
       - run: npm run check
         working-directory: grove-app
-      - run: node --test tests/grove-seasons.test.mjs
+      - run: node --test tests/grove-seasons.test.mjs tests/world-ui.test.cjs
       - run: npm run build
         working-directory: grove-app
       - run: |
@@ -41,3 +44,4 @@ jobs:
           path: public-site
       - id: deployment
         uses: actions/deploy-pages@v4
+

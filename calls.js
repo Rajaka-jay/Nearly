@@ -77,7 +77,7 @@
   makePeer(){
    const pc=this.pc=new RTCPeerConnection({iceServers:this.iceServers,iceTransportPolicy:this.iceTransportPolicy||'all'}),generation=this.generation;this.seenCandidates.clear();this.remoteReady=false;this.connectedAt=0;this.lastBeat=0;this.stream.getTracks().forEach(t=>pc.addTrack(t,this.stream));
    pc.onicecandidate=e=>{if(e.candidate&&this.pc===pc){const candidate=e.candidate.toJSON();if(this.call&&this.ownsCall())this.sendCandidate(candidate);else this.pendingCandidates.push(candidate);}};
-   pc.ontrack=e=>{if(this.pc!==pc)return;this.remote.srcObject=e.streams[0]||new MediaStream([e.track]);this.remote.onloadeddata=()=>{if(this.pc===pc&&pc.connectionState==='connected'){this.remoteReady=true;this.render();}};if(pc.connectionState==='connected')void this.playRemote(pc);};
+   pc.ontrack=e=>{if(this.pc!==pc)return;const stream=e.streams?.[0]||this.remote.srcObject||new MediaStream();if(!stream.getTracks().some(track=>track.id===e.track.id))stream.addTrack(e.track);this.remote.srcObject=stream;this.remote.onloadeddata=()=>{if(this.pc===pc&&pc.connectionState==='connected'){this.remoteReady=true;this.render();}};if(pc.connectionState==='connected')void this.playRemote(pc);};
    pc.onconnectionstatechange=()=>{if(this.pc!==pc||generation!==this.generation)return;
     if(pc.connectionState==='connected'){clearTimeout(this.connectTimer);clearTimeout(this.disconnectTimer);this.connectedAt=this.connectedAt||Date.now();this.status='Together, right here.';this.detail=this.relayConfigured?'Private video call':'Direct connection · a relay is needed for some mobile networks.';this.clearError();void this.playRemote(pc);void this.action('active').catch(e=>this.setError(e.message));}
     else if(pc.connectionState==='disconnected'){this.status='Reconnecting…';clearTimeout(this.disconnectTimer);this.disconnectTimer=setTimeout(()=>{if(this.pc===pc&&pc.connectionState==='disconnected')void this.fail(Error('The connection was lost. Check your network and call again.'));},15000);}
@@ -139,3 +139,4 @@
  global.NearlyCalls={mount(client){if(this.instance&&!this.instance.destroyed)return this.instance;return this.instance=new CallWidget(client);},clampPosition};
  if(typeof cloud!=='undefined'&&cloud)global.NearlyCalls.mount(cloud);
 })(window);
+

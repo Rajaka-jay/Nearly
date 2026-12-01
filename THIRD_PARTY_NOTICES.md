@@ -54,3 +54,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Immersive world dependencies
+
+- React Three Fiber 9.8.2 — MIT, https://github.com/pmndrs/react-three-fiber
+- Drei 10.7.9 — MIT, https://github.com/pmndrs/drei
+- Three.js 0.187.0 — MIT, https://github.com/mrdoob/three.js
+- Motion / existing Framer Motion — MIT, https://github.com/motiondivision/motion
+- jsdom 27.4.0 — MIT, test-only, https://github.com/jsdom/jsdom
+
+World geometry, avatars and props are original procedural meshes in this repository; no third-party GLB or paid template was copied. Existing generated garden/activity imagery remains configured in its asset registry.
+
+Magic UI (MIT), Theatre.js (Apache-2.0), React Bits, Aceternity UI and GSAP were inspected as references. No implementation code from the latter three was copied because their exact applicable component/package licenses were not established during this pass. No additional runtime dependency was added for any of these references. Hallmark attribution above remains applicable to the earlier design work.
