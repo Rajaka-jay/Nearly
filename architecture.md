@@ -10,11 +10,13 @@ The root static app owns authentication, hash routes, chat, notifications and th
 
 ## Rendering
 
-`WorldPage` owns accessible controls, panels and graphics preferences. `WorldScene` is dynamically imported only in 3D modes. It uses Fiber, selected direct Drei imports and original Three.js procedural meshes. Eight destinations have smooth camera targeting and conventional buttons. Orbit controls support pointer/touch exploration; labelled camera controls and keyboard alternatives remain available.
+`WorldPage` uses a mobile-first document layout rather than floating HUD panels. `WorldGarden` composes the existing seasonal artwork and transparent tree images, optional 2D particles and saved SVG decorations. Desktop places the growth summary beside the artwork; mobile stacks it underneath. The eight destination controls form a separate responsive grid. A single settings sheet contains season/daylight/weather, motion and sound preferences. No camera controls, duplicate scene labels or graphics selector remain.
 
-Season and daylight follow a shared world timezone. Manual environment choices persist server-side. Growth derives from existing `grove_state`, never from season or browser input. The world’s six visual stages do not migrate or reset the existing five-stage Grove system. All seasonal collection items remain owned across themes.
+The React Three Fiber, Drei, Three.js and Three typings dependencies and the WebGL scene have been removed. Old comfort preferences are ignored. Partner profile colours render as small 2D portraits; presence remains opt-in. Server tree stages, growth and existing five-stage illustration assets remain unchanged.
 
-Low mode uses replaceable existing imagery. Balanced caps DPR at 1.25 and particles at 36; High caps DPR at 1.75 and particles at 90 with bounded shadow maps. Reduced motion pauses ambient animation; hidden pages unmount the active scene and stop normal polling. Orbit controls still work without ambient motion. No external GLB/model download is necessary.
+Server x/z decoration coordinates are projected into the illustrated clearing without modifying their records. The collection editor still places, moves, rotates and removes decorations through the same authenticated RPC. New pieces start in separate available slots. `GardenDecoration` is shared with the original Grove; no drawing implementation is duplicated.
+
+A same-origin, active-frame-checked panel message hides only the idle global call launcher while a world sheet is open. An active call's return control stays available. The mobile launcher is a compact labelled icon, and mobile navigation has short readable labels. Calls still live in the root document.
 
 ## Authoritative data
 
@@ -26,4 +28,4 @@ Call signaling remains `nearly_call`. The root controller lives across page chan
 
 ## Design references
 
-Fiber/Drei techniques inform adaptive rendering; Motion handles panels and feedback. Hallmark informs hierarchy and consistency. Magic UI, React Bits, Aceternity, Theatre.js and GSAP were considered as references. No code from unclear-license sources was copied, and GSAP/Theatre were not installed because this implementation does not require extra choreography runtimes. See THIRD_PARTY_NOTICES.md for licenses.
+Motion handles panels and feedback. The earlier 3D dependency experiment was removed at the user’s request. Hallmark informs hierarchy and consistency. Magic UI, React Bits, Aceternity, Theatre.js and GSAP were considered as references. No code from unclear-license sources was copied, and GSAP/Theatre were not installed because this implementation does not require extra choreography runtimes. See THIRD_PARTY_NOTICES.md for licenses.

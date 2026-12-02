@@ -49,3 +49,7 @@ fixtures only during QA and exclude them from production.
 
 The source is `tokens.css`, `base.css` and `hallmark.css`. These are app styles,
 not a replacement for Supabase policies or any feature's server validation.
+
+## Illustrated world revision
+
+Our World is now 2D only. Use seasonal garden artwork and a growing illustrated tree. Keep all labelled controls outside the artwork, stack sections on mobile, and use one destination grid. Do not restore a 3D scene, camera controls or competing floating navigation.

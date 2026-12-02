@@ -14,23 +14,25 @@ A live PostgreSQL transaction also tested two synthetic authenticated-role ident
 
 Production dependency audit (`npm audit --omit=dev`) reported zero known vulnerabilities after upgrading Zod to 4.6.7. An additional React DOM fixture verified Low-mode panel opening, focus placement and environment mutation submission. This still does not test a GPU browser.
 
-## Visual verification limit
+## Illustrated 2D revision verification
 
-A managed preview was prepared. The development preview showed the server-rendered light view; the subsequent browser reload was blocked by browser security policy. Production compilation succeeded, but the new 3D scene and responsive layout were not visually verified in a running GPU browser during this pass. Do not treat screenshot absence or mocked controllers as proof of production call quality.
+The user requested removing the 3D world. The replacement was inspected in a browser with synthetic React fixtures inside the actual shell styles: phone (375px inner width), tablet (753px) and desktop (1131px). DOM bounds confirmed no horizontal overflow, a separate garden and growth summary, and a separate action grid. Both images loaded. Settings opened and returned focus on closing; changing the fixture season updated its artwork. The idle call launcher hid while a sheet was open. Mobile primary actions measured 48px tall.
+
+These are UI fixture checks, not authenticated partner sessions. The temporary preview route is excluded from the final export. Three.js, Fiber and Drei are removed rather than retained as hidden graphics modes. Existing backend tests still cover shared state and permissions.
 
 ## Required device acceptance checklist
 
 Use two consenting test users and a third unrelated user, never personal production messages as fixtures.
 
 1. Sign in separately on desktop and phone; pair accounts. Confirm refresh and incoming messages do not sign either out. Verify unpairing and replacement access in the UI.
-2. Open all eight world places in Balanced, High and Low; rotate/zoom via touch, pointer, keyboard and labelled controls. Check 360px mobile, tablet and desktop with safe areas and enlarged text.
+2. Open all eight world places using touch and keyboard. The illustrated garden has no 3D camera or graphics modes. Check 360px mobile, tablet and desktop with safe areas and enlarged text.
 3. Save a shared season/time/weather change; see it on the partner device. Opt in/out of presence independently; confirm hidden presence remains private and leases expire.
 4. Complete check-ins and the shared question concurrently; confirm daily rewards are not duplicated. Buy/place/move/remove an item; refresh and repeat from the partner device.
 5. Send, reply, edit, react, pin, search, hide, clear and delete chat messages. Upload a supported image and record/review/send a voice note. Reject unsupported/oversized files. Verify storage access with unrelated and former accounts. Confirm signed URLs expire.
 6. Make a real voice/video call across Wi-Fi and mobile data with the deployed TURN service. Exercise incoming/outgoing states, remote audio/video, mute, camera switch, navigation, minimize, reconnect, hangup, iOS inline playback and native PiP. Inspect connection stats and relay candidates; no simulation substitutes for this.
 7. Resume existing async games after disconnect and test both turns. Try YouTube/direct media transport, buffering, seek and per-device autoplay consent. Spotify playback remains independent.
-8. Enable OS reduced motion; hide/show the tab and test weak-device fallback, WebGL context loss and unavailable network. Inspect frame rate, memory, battery and console errors on actual hardware.
+8. Enable OS reduced motion; hide/show the tab and test weak-device performance and unavailable network. Inspect frame rate, memory, battery and console errors on actual hardware.
 
 ## Known gaps
 
-The redesign brief is broader than this release. New checkers/puzzle engines, all requested chat conveniences across full paginated history, media compression/virus inspection, video scrapbook uploads, avatar pathfinding/consent choreography, closed-app push and eight distinct date terrains remain future work. Existing original features have been preserved; an exhaustive manual regression has not been completed. No claim of zero bugs or full production acceptance is made.
+The redesign brief is broader than this release. New checkers/puzzle engines, all requested chat conveniences across full paginated history, media compression/virus inspection, video scrapbook uploads,  closed-app push and eight distinct date terrains remain future work. Existing original features have been preserved; an exhaustive manual regression has not been completed. No claim of zero bugs or full production acceptance is made.

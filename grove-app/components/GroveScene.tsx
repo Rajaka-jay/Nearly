@@ -15,19 +15,8 @@ import type {Grove,MemoryDraft} from './CoupleGrovePage';
 const phaseLabels:Record<string,string>={sunrise:'A soft new morning',day:'A little sunlight for us',golden:'Our golden hour',dusk:'When the fireflies wake',night:'Under the same stars'};
 const decorLabel:Record<string,string>={bench:'Garden bench',lantern:'Warm lantern',blanket:'Picnic blanket',swing:'Wooden swing',flowers:'Flower patch',stars:'Star lights',frame:'Memory frame'};
 
-/** Small, replaceable garden props; positions remain server-owned records. */
-export function GardenDecoration({type}:{type:string}){
- const drawings:Record<string,ReactNode>={
-  bench:<><path d="M13 31h54v13H13zM17 15h46v13H17z" fill="#bc8f68"/><path d="M19 44v19m42-19v19M10 28v16m60-16v16" stroke="#70513b" strokeWidth="5"/></>,
-  lantern:<><path d="M35 15v-5q5-8 10 0v5M25 23l15-11 15 11v35l-15 9-15-9z" fill="#705336"/><path d="M29 27h22v26H29z" fill="#ffdf90"/><path d="M40 29v23" stroke="#bd8f45"/><circle cx="40" cy="42" r="6" fill="#fff5c8"/></>,
-  blanket:<><path d="M7 28 57 17 76 56 25 69Z" fill="#f2d9bf"/><path d="m20 25 18 39m-3-42 18 39M14 41l50-11M20 54l50-12" stroke="#c98189" strokeWidth="8" opacity=".65"/><path d="M42 31q0-25 20-10v11" stroke="#8d6a46" strokeWidth="4" fill="none"/><path d="M38 29h29l-3 22H41Z" fill="#bb915f"/></>,
-  swing:<><path d="M13 68 23 8h35l13 60M21 12h38" stroke="#8b6746" strokeWidth="5" fill="none"/><g className="swing-seat"><path d="m31 12-1 39m19-39 2 39" stroke="#d7c49a" strokeWidth="2"/><path d="M24 50h34v7H24Z" fill="#bb895d"/></g></>,
-  flowers:<>{[18,39,60].map((x,i)=><g key={x}><path d={`M${x} 64v-${25+i*7}`} stroke="#6d8b4d" strokeWidth="3"/><path d={`M${x} 56q-15-16-15-4q7 7 15 4`} fill="#8ba26c"/><g fill={i===1?'#e8b77c':'#eaa8b3'}>{[0,72,144,216,288].map(a=><ellipse key={a} cx={x} cy={25-i*3} rx="5" ry="9" transform={`rotate(${a} ${x} ${32-i*3})`}/>)}</g><circle cx={x} cy={32-i*3} r="4" fill="#fff1ba"/></g>)}</>,
-  stars:<><path d="M5 16q35 36 70 0" stroke="#786448" fill="none"/>{[16,31,48,65].map((x,i)=><path key={x} d="m0-7 2 5 6 1-5 3 1 6-4-3-5 3 2-6-5-3 6-1z" transform={`translate(${x} ${i===0||i===3?28:39})`} fill="#ffe2a0"/>)}</>,
-  frame:<><path d="M17 10h47v53H17z" fill="#b58a65"/><path d="M22 15h37v42H22z" fill="#efe5d3"/><path d="m23 49 12-19 12 13 11-8v21H23" fill="#9aac8b"/><circle cx="48" cy="25" r="5" fill="#edc599"/></>
- };
- return <svg viewBox="0 0 80 80" className={'garden-prop prop-'+type} aria-hidden="true">{drawings[type]||drawings.flowers}</svg>;
-}
+import GardenDecoration from './GardenDecoration';
+export {GardenDecoration};
 
 export default function GroveScene({g,stage,burst,busy,water,open,openMemory,tree,progress,visit}:{g:Grove;stage:number;burst:number;busy:boolean;water:()=>void;open:(s:string,draft?:MemoryDraft)=>void;openMemory:(id:string)=>void;tree:ReactNode;progress:ReactNode;visit?:(kind:string)=>Promise<boolean>}){
  const systemReduced=useReducedMotion(),[paused,setPaused]=useState(false),[now,setNow]=useState<Date|null>(null),[preview,setPreview]=useState<Season|'auto'>('auto'),[settings,setSettings]=useState(false);

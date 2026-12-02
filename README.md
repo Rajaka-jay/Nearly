@@ -1,15 +1,15 @@
 # Nearly — a little world for two
 
-Nearly is an existing private couples app, enhanced with a shared interactive 3D world. The original messages, calls, games, memories and Couple Grove remain connected to the same Supabase project and partner memberships.
+Nearly is an existing private couples app, enhanced with a shared illustrated 2D world. The original messages, calls, games, memories and Couple Grove remain connected to the same Supabase project and partner memberships.
 
 **Website:** https://rajaka-jay.github.io/Nearly/
 
 ## Open your world
 
-Sign in with your own account, create or join your partner’s space through **Account & pairing**, then open **Our World**. Each person uses a separate account and browser session. Select a place in the scene or its labelled navigation button. Chat and calls remain available outside the world frame.
+Sign in with your own account, create or join your partner’s space through **Account & pairing**, then open **Our World**. Each person uses a separate account and browser session. Select a place from the clear action grid below the garden. Chat and calls remain available outside the world frame.
 
 - Cottage: shared plans and journal.
-- Relationship tree: six visible 3D stages using existing shared growth points; Grove rituals remain available.
+- Relationship tree: six shared growth stages using existing shared growth points; Grove rituals remain available.
 - Memory pavilion: private memory seeds, search and photos.
 - Picnic meadow: schedule a date with a theme and countdown.
 - Game lounge: existing synchronous and asynchronous games.
@@ -17,7 +17,7 @@ Sign in with your own account, create or join your partner’s space through **A
 - Stargazing hill: questions, wishes and gratitude.
 - Moonlight cinema: existing YouTube/direct-media watch room and playlists.
 
-World settings share seasons, daylight and weather between partners. **Low** graphics uses the existing artwork and conventional buttons. **Balanced** and **High** load the 3D scene on demand. Audio and presence are off until enabled. Presence sharing is independent per partner; seasonal changes never reset growth or purchased items.
+World settings share seasons, daylight and weather between partners. The garden uses seasonal artwork, gentle optional particles and a growing illustrated tree. Controls sit outside the artwork, and the page scrolls normally on mobile. There is no WebGL view or graphics selector. Audio and presence are off until enabled. Presence sharing is independent per partner; seasonal changes never reset growth or purchased items.
 
 ## Local development
 
@@ -45,6 +45,6 @@ See [architecture.md](architecture.md), [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)
 
 ## Current limits
 
-This is an implemented upgrade, not completion of every feature in the redesign brief. The date themes are saved activity choices, not eight separate 3D terrains. Avatars are original procedural figurines, not skeletal character models. The world displays six growth stages while existing Grove rituals retain their five-stage illustration model. Watch synchronization supports YouTube and direct media; Spotify embeds play independently.
+This is an implemented upgrade, not completion of every feature in the redesign brief. The date themes are saved activity choices, not eight separate date environments. Partner portraits use the existing saved profile colours. The world displays six growth stages while existing Grove rituals retain their five-stage illustration model. Watch synchronization supports YouTube and direct media; Spotify embeds play independently.
 
-Live cross-network calling, iOS Picture-in-Picture, microphone recording, uploads, graphics rendering and two-account browser sessions still require the device checks in TESTING.md. Checkers, a new collaborative puzzle engine, video memories, closed-app push, scheduled private letter delivery and end-to-end encryption are not supplied by this upgrade. Existing scheduled-letter date gates are visual only. No missed-day penalties are introduced.
+Live cross-network calling, iOS Picture-in-Picture, microphone recording, uploads and two-account browser sessions still require the device checks in TESTING.md. Checkers, a new collaborative puzzle engine, video memories, closed-app push, scheduled private letter delivery and end-to-end encryption are not supplied by this upgrade. Existing scheduled-letter date gates are visual only. No missed-day penalties are introduced.

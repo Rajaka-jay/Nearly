@@ -66,3 +66,7 @@ SOFTWARE.
 World geometry, avatars and props are original procedural meshes in this repository; no third-party GLB or paid template was copied. Existing generated garden/activity imagery remains configured in its asset registry.
 
 Magic UI (MIT), Theatre.js (Apache-2.0), React Bits, Aceternity UI and GSAP were inspected as references. No implementation code from the latter three was copied because their exact applicable component/package licenses were not established during this pass. No additional runtime dependency was added for any of these references. Hallmark attribution above remains applicable to the earlier design work.
+
+### 2D revision
+
+React Three Fiber, Drei, Three.js and their typings were removed from active dependencies when the user requested an illustrated 2D world. Their notices above describe the earlier historical implementation. The current garden reuses existing artwork, shared original SVG decorations and the existing Motion/Lucide dependencies.

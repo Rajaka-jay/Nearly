@@ -1,5 +1,4 @@
 import {gardenMoment,type Season} from './scene';
-export type Graphics='low'|'balanced'|'high';
 export type Environment={season:Season|'auto';time:'auto'|'sunrise'|'day'|'golden'|'night';weather:'auto'|'clear'|'rain'|'snow'};
 export type Avatar={user_id:string;name:string;skin:string;outfit:string;hair:string;presence:boolean;online:boolean|null;action:string|null;action_at:string|null;x:number;z:number};
 export type Prop={id:string;type:string;x:number;z:number;rotation:number};

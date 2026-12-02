@@ -151,6 +151,6 @@ The root `README.md` contains historical setup/scope descriptions that may preda
 
 `world-link.js` loads last and embeds `grove-app/app/world/` at Home. Keep calls/chat in the root document. Never pass Auth tokens through frame messages. Validate both origin and active frame source before navigation. See architecture.md and DATABASE_SCHEMA.md before world or rich-chat edits.
 
-`grove-app/components/world/` contains the original procedural 3D scene and accessible UI; `lib/world.ts` defines its stages, locations and environment helpers. Prefer direct Drei imports to avoid an unnecessary development dependency graph. Keep Low graphics fully usable and preserve existing Grove illustration stages and progress. Do not publish development fixture routes.
+`grove-app/components/world/` contains the illustrated 2D garden and accessible UI; `lib/world.ts` defines its stages, locations and environment helpers. Do not reintroduce WebGL, camera controls or a graphics-mode selector. Keep labelled actions outside the artwork, use normal scrolling on mobile, and preserve existing Grove illustration stages and progress. Do not publish development fixture routes.
 
 World and rich-chat SQL source is mirrored in versioned migrations using the deployed migration versions. Apply one copy only. Root tests include both migrations; Pages also runs world/season UI tests after installing Grove dependencies. JSDOM/controller tests are not proof of real GPU, Auth, Storage upload or TURN operation.
